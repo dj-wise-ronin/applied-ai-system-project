@@ -1,7 +1,8 @@
 """
 Shared data for the Mood Machine lab.
 
-This file defines:
+This file defines:cd ~/github/projects/ai110-module3tinker-themoodmachine-starter
+
   - POSITIVE_WORDS: starter list of positive words
   - NEGATIVE_WORDS: starter list of negative words
   - SAMPLE_POSTS: short example posts for evaluation and training
@@ -36,6 +37,11 @@ NEGATIVE_WORDS = [
     "stressed",
     "hate",
     "boring",
+    "stuck",
+    "traffic",
+    "broken",
+    "waiting",
+    "lost",
 ]
 
 # ---------------------------------------------------------------------
@@ -50,6 +56,14 @@ SAMPLE_POSTS = [
     "This is fine",
     "So excited for the weekend",
     "I am not happy about this",
+    "I had a chill day",
+    "I'm so excited for spring break",
+    "I hate watching baseball",
+    "I'm very angry but relaxed",
+    "School has me really tired and stressed",
+    "I love getting stuck in traffic",
+    "I'm exhausted but proud of myself",
+    "I'm fine 🙂",
 ]
 
 # Human labels for each post above.
@@ -65,6 +79,14 @@ TRUE_LABELS = [
     "neutral",   # "This is fine"
     "positive",  # "So excited for the weekend"
     "negative",  # "I am not happy about this"
+    "positive",  # "I had a chill day"
+    "positive",  # "I'm so excited for spring break"
+    "negative",  # "I hate watching baseball"
+    "mixed",     # "I'm very angry but relaxed"
+    "negative",  # "School has me really tired and stressed"
+    "negative",  # "I love getting stuck in traffic"
+    "mixed",     # "I'm exhausted but proud of myself"
+    "neutral",   # "I'm fine 🙂"
 ]
 
 # TODO: Add 5-10 more posts and labels.
