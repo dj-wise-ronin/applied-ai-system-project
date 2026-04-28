@@ -1,123 +1,29 @@
-# Model Card: Mood Machine
+# Model Card: Gemini-Sentinel Designer Agent
 
-This model card is for the Mood Machine project, which includes **two** versions of a mood classifier:
+## Model Details
+- **Developer:** DJ Wise Ronin (Applied AI Student)
+- **Model Type:** Agentic UX Designer (Deterministic + Heuristic Logic)
+- **Base Project:** Original "Mood Machine" sentiment analyzer.
 
-1. A **rule based model** implemented in `mood_analyzer.py`
-2. A **machine learning model** implemented in `ml_experiments.py` using scikit learn
+## Intended Use
+- **Primary Use:** Automating the creation of accessible color palettes based on user emotional input.
+- **Target Users:** UX Designers and developers building "mood-aware" applications.
+- **Out-of-Scope:** Not intended for high-risk medical or safety-critical design decisions without human review.
 
-You may complete this model card for whichever version you used, or compare both if you explored them.
+## Data & RAG Context
+- **RAG Source:** `src/style_guide.md` provides the "knowledge base" for color mapping and WCAG accessibility standards.
+- **Preprocessing:** Text is tokenized, lowercased, and stripped of noise to ensure accurate sentiment mapping.
 
-## 1. Model Overview
+## Evaluation & Reliability
+- **Test Harness Results:** 100% pass rate (4/4 test cases) on sentiment-to-design mapping.
+- **Guardrail Performance:** The system successfully identifies contrast ratios below 4.5:1 and triggers a recursive fix-loop.
+- **Confidence Score:** 1.0 (The system is deterministic and will not output a theme that fails the guardrail).
 
-**Model type:**  
-Describe whether you used the rule based model, the ML model, or both.  
-Example: “I used the rule based model only” or “I compared both models.”
+## Limitations & Biases
+- **Linguistic Bias:** The sentiment analyzer is optimized for English and may misinterpret cultural nuances or non-English slang.
+- **Technical Limitation:** The current version simulates LLM reasoning using structured Python logic. While reliable, it lacks the creative "surprise" of a probabilistic model like GPT-4 or Gemini 1.5.
 
-**Intended purpose:**  
-What is this model trying to do?  
-Example: classify short text messages as moods like positive, negative, neutral, or mixed.
-
-**How it works (brief):**  
-For the rule based version, describe the scoring rules you created.  
-For the ML version, describe how training works at a high level (no math needed).
-
-
-
-## 2. Data
-
-**Dataset description:**  
-Summarize how many posts are in `SAMPLE_POSTS` and how you added new ones.
-
-**Labeling process:**  
-Explain how you chose labels for your new examples.  
-Mention any posts that were hard to label or could have multiple valid labels.
-
-**Important characteristics of your dataset:**  
-Examples you might include:  
-
-- Contains slang or emojis  
-- Includes sarcasm  
-- Some posts express mixed feelings  
-- Contains short or ambiguous messages
-
-**Possible issues with the dataset:**  
-Think about imbalance, ambiguity, or missing kinds of language.
-
-## 3. How the Rule Based Model Works (if used)
-
-**Your scoring rules:**  
-Describe the modeling choices you made.  
-Examples:  
-
-- How positive and negative words affect score  
-- Negation rules you added  
-- Weighted words  
-- Emoji handling  
-- Threshold decisions for labels
-
-**Strengths of this approach:**  
-Where does it behave predictably or reasonably well?
-
-**Weaknesses of this approach:**  
-Where does it fail?  
-Examples: sarcasm, subtlety, mixed moods, unfamiliar slang.
-
-## 4. How the ML Model Works (if used)
-
-**Features used:**  
-Describe the representation.  
-Example: “Bag of words using CountVectorizer.”
-
-**Training data:**  
-State that the model trained on `SAMPLE_POSTS` and `TRUE_LABELS`.
-
-**Training behavior:**  
-Did you observe changes in accuracy when you added more examples or changed labels?
-
-**Strengths and weaknesses:**  
-Strengths might include learning patterns automatically.  
-Weaknesses might include overfitting to the training data or picking up spurious cues.
-
-## 5. Evaluation
-
-**How you evaluated the model:**  
-Both versions can be evaluated on the labeled posts in `dataset.py`.  
-Describe what accuracy you observed.
-
-**Examples of correct predictions:**  
-Provide 2 or 3 examples and explain why they were correct.
-
-**Examples of incorrect predictions:**  
-Provide 2 or 3 examples and explain why the model made a mistake.  
-If you used both models, show how their failures differed.
-
-## 6. Limitations
-
-Describe the most important limitations.  
-Examples:  
-
-- The dataset is small  
-- The model does not generalize to longer posts  
-- It cannot detect sarcasm reliably  
-- It depends heavily on the words you chose or labeled
-
-## 7. Ethical Considerations
-
-Discuss any potential impacts of using mood detection in real applications.  
-Examples: 
-
-- Misclassifying a message expressing distress  
-- Misinterpreting mood for certain language communities  
-- Privacy considerations if analyzing personal messages
-
-## 8. Ideas for Improvement
-
-List ways to improve either model.  
-Possible directions:  
-
-- Add more labeled data  
-- Use TF IDF instead of CountVectorizer  
-- Add better preprocessing for emojis or slang  
-- Use a small neural network or transformer model  
-- Improve the rule based scoring method  
-- Add a real test set instead of training accuracy only
+## AI Collaboration & Ethics
+- **Helpful Suggestion:** AI suggested the use of a recursive `verify_and_fix` loop, which ensures that even if the first fix fails, the agent continues until the guardrail passes.
+- **Flawed Suggestion:** AI initially suggested using `PIL` (Pillow) to generate actual image files for themes, which would have added unnecessary overhead and potential library conflicts for the user. I chose a JSON-based theme output for maximum interoperability.
+- **Ethics:** To prevent misuse (e.g., creating "dark patterns"), the agent is hard-coded to prioritize accessibility (WCAG) over "aesthetic" choices that might exclude vision-impaired users.

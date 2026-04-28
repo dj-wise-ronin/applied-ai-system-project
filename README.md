@@ -1,67 +1,88 @@
-# The Mood Machine
+# Gemini-Sentinel: Autonomous Purple Team Investigator (Final Project)
 
-The Mood Machine is a simple text classifier that begins with a rule based approach and can optionally be extended with a small machine learning model. It tries to guess whether a short piece of text sounds **positive**, **negative**, **neutral**, or even **mixed** based on patterns in your data.
+## Project Overview
+This project extends the original **Mood Machine** (Module 3 Lab). 
+While the original project was a simple rule-based mood classifier, this enhanced system—**Gemini-Sentinel**—is an **Autonomous UX Design Agent** that uses Agentic Workflows and RAG to create accessible design systems based on human emotion.
 
-This lab gives you hands on experience with how basic systems work, where they break, and how different modeling choices affect fairness and accuracy. You will edit code, add data, run experiments, and write a short model card reflection.
+### Original Scope vs. New AI Features
+- **Original Scope:** Rule-based token scoring for mood classification (Positive/Negative).
+- **Substantial New Features:**
+    - **Agentic Workflow:** Implements a Multi-step "Plan -> Verify -> Fix" loop for design generation.
+    - **RAG Enhancement:** Custom indexing of `style_guide.md` to inform the agent's design choices.
+    - **Reliability Guardrail:** A functional Contrast Validator that ensures WCAG AA compliance.
+    - **Self-Critique:** The agent detects accessibility failures and iteratively fixes its own output.
 
 ---
 
-## Repo Structure
+## System Architecture
+The system follows an Agentic RAG architecture:
+1. **Input:** User provides a natural language description of their mood/requirements.
+2. **Retrieval (RAG):** The system queries the `style_guide.md` for emotional color mapping and accessibility rules.
+3. **Agentic Planning:** The Designer Agent proposes a design (Colors, Patterns, Logic).
+4. **Reliability Guardrail:** The `ContrastGuardrail` validates the proposed colors.
+5. **Self-Correction Loop:** If validation fails, the agent critiques the output and regenerates a fixed version.
+6. **Output:** A verified, accessible JSON design theme.
 
-```plaintext
-├── dataset.py         # Starter word lists and example posts (you will expand these)
-├── mood_analyzer.py   # Rule based classifier with TODOs to improve
-├── main.py            # Runs the rule based model and interactive demo
-├── ml_experiments.py  # (New) A tiny ML classifier using scikit-learn
-├── model_card.md      # Template to fill out after experimenting
-└── requirements.txt   # Dependencies for optional ML exploration
+*(See architecture diagram in `/assets/architecture.mermaid`)*
+
+---
+
+## Installation and Setup
+
+1. **Clone the repo:**
+   ```bash
+   git clone <repo-url>
+   cd applied-ai-system-final
+   ```
+
+2. **Setup Environment:**
+   No external dependencies are required for the core logic (Pure Python).
+   ```bash
+   python -m venv venv
+   source venv/bin/activate
+   ```
+
+3. **Run the Demonstration:**
+   ```bash
+   python src/designer_agent.py
+   ```
+
+4. **Run the Test Harness (Evaluation):**
+   ```bash
+   python tests/test_harness.py
+   ```
+
+---
+
+## Sample Input/Output
+
+### Input
+> "I am feeling a bit blue and sad today."
+
+### System Behavior (Observable Agentic Loop)
+```text
+[Agent] Planning design for mood: I am feeling a bit blue and sad today....
+[Agent] Verifying accessibility...
+[Guardrail] FAIL: Contrast ratio 2.3 is below 4.5
+[Agent] Self-Critique: My color choice is inaccessible. Adjusting to a darker shade...
+[Agent] Verifying accessibility...
+[Guardrail] PASS: Contrast ratio is safe.
+--- WORKFLOW COMPLETE ---
 ```
 
 ---
 
-## Getting Started
+## Reflection on AI Collaboration
 
-1. Open this folder in VS Code.
-2. Make sure your Python environment is active.
-3. Install dependencies:
+### AI Usage
+During development, I used AI to:
+1. **Design the Architecture:** Collaborated with Gemini to transition from a classifier to an agentic system.
+2. **Debug Color Logic:** Used AI to verify the WCAG luminance formulas.
 
-    ```bash
-    pip install -r requirements.txt
-    ```
+### Helpful vs. Flawed Suggestions
+- **Helpful:** The suggestion to use a recursive `verify_and_fix` loop made the agent's "Self-Correction" behavior very robust.
+- **Flawed:** An early suggestion to use `opencv` for color analysis was overly complex; switching to a simple math-based `reliability.py` was more efficient and reliable.
 
-4. Run the rule-based starter:
-
-    ```bash
-    python main.py
-    ```
-
-If pieces of the analyzer are not implemented yet, you will see helpful errors that guide you to the TODOs.
-
-To try the ML model later, run:
-
-```bash
-python ml_experiments.py
-```
-
----
-
-## What You Will Do
-
-During this lab you will:
-
-- Implement the missing parts of the rule based `MoodAnalyzer`.
-- Add new positive and negative words.
-- Expand the dataset with more posts, including slang, emojis, sarcasm, or mixed emotions.
-- Observe unusual or incorrect predictions and think about why they happen.
-- Train a tiny machine learning model and compare its behavior to your rule based system.
-- Complete the model card with your findings about data, behavior, limitations, and improvements.
-- The goal is to help you reason about how models behave, how data shapes them, and why even small design choices matter.
-
----
-
-## Tips
-
-- Start with preprocessing before updating scoring rules.
-- When debugging, print tokens, scores, or intermediate choices.
-- Ask an AI assistant to help create edge case posts or unusual wording.
-- Try examples that mislead or confuse your model. Failure cases teach you the most.
+### Future Improvements
+- **Real LLM Integration:** Currently uses a simulated reasoning engine; a real API connection would allow for infinitely creative themes.
+- **Image Generation:** Integrate DALL-E or Midjourney to generate background textures based on the mood.
