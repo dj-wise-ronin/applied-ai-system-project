@@ -54,21 +54,50 @@ The system follows an Agentic RAG architecture:
 
 ---
 
-## Sample Input/Output
+## Demonstration Walkthrough
 
-### Input
-> "I am feeling a bit blue and sad today."
+### 1. Handling "Breaker" Inputs (Self-Correction Loop)
+When a user provides a "Negative" sentiment, the agent initially plans a professional dark theme. However, it intentionally picks a text color that is too dim. The **Contrast Guardrail** catches this, and the Agent self-corrects.
 
-### System Behavior (Observable Agentic Loop)
+**Input:** `"I am feeling a bit blue and sad today."`
+
+**Output:**
 ```text
-[Agent] Planning design for mood: I am feeling a bit blue and sad today....
+[Agent] Analysis: User feels 'negative'. Planning design...
 [Agent] Verifying accessibility...
-[Guardrail] FAIL: Contrast ratio 2.3 is below 4.5
-[Agent] Self-Critique: My color choice is inaccessible. Adjusting to a darker shade...
+[Guardrail] FAIL: Contrast ratio 1.71 is below 4.5
+[Agent] Self-Critique: The text color is too similar to the background. Adjusting for readability...
 [Agent] Verifying accessibility...
-[Guardrail] PASS: Contrast ratio is safe.
+[Guardrail] PASS: Accessibility standards met.
 --- WORKFLOW COMPLETE ---
+{
+  "thought": "Detected negative mood... (Auto-corrected for WCAG contrast compliance)",
+  "colors": {
+    "background": "#111827",
+    "text": "#FFFFFF",
+    "accent": "#312E81"
+  },
+  "pattern": "Muted/Professional"
+}
 ```
+
+### 2. Automated Test Harness (Reliability)
+We run a dedicated evaluation script to ensure the system behaves consistently across all mood types.
+
+**Execution:** `python3 tests/test_harness.py`
+
+**Results:**
+```text
+========================================
+SUMMARY: 4/4 Tests Passed
+Confidence Score: 100.0%
+========================================
+```
+
+---
+
+## Loom Video Walkthrough
+[Click here to watch the end-to-end system demonstration](INSERT_YOUR_LINK_HERE)
 
 ---
 
