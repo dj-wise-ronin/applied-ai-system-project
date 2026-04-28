@@ -16,6 +16,9 @@ While the original project was a simple rule-based mood classifier, this enhance
 
 ## System Architecture
 The system follows an Agentic RAG architecture:
+
+![System Architecture](assets/architecture.png)
+
 1. **Input:** User provides a natural language description of their mood/requirements.
 2. **Retrieval (RAG):** The system queries the `style_guide.md` for emotional color mapping and accessibility rules.
 3. **Agentic Planning:** The Designer Agent proposes a design (Colors, Patterns, Logic).
