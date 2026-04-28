@@ -1,0 +1,19 @@
+graph TD
+    A[User Mood Input] --> B[Designer Agent]
+    B --> C[RAG: Style Guide Lookup]
+    C --> B
+    B --> D[Initial Design Plan]
+    D --> E{Contrast Guardrail}
+    E -- FAIL --> F[Self-Critique & Revision]
+    F --> B
+    E -- PASS --> G[Final Verified Design JSON]
+    
+    subgraph Reliability Harness
+    E
+    F
+    end
+    
+    subgraph Agentic Workflow
+    B
+    D
+    end
